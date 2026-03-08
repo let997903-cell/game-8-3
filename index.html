@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Quà 8/3</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:black;
+overflow:hidden;
+font-family:Arial;
+color:white;
+}
+
+#gift{
+font-size:120px;
+cursor:pointer;
+transition:0.3s;
+}
+
+#gift:hover{
+transform:scale(1.2);
+}
+
+#message{
+position:absolute;
+font-size:40px;
+display:none;
+color:pink;
+animation:beat 1s infinite;
+text-align:center;
+}
+
+@keyframes beat{
+0%{transform:scale(1)}
+50%{transform:scale(1.2)}
+100%{transform:scale(1)}
+}
+
+.heart{
+position:absolute;
+color:red;
+font-size:20px;
+animation:fly 5s linear infinite;
+}
+
+@keyframes fly{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-1000px);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="gift">🎁</div>
+
+<div id="message">
+❤️ Mãi yêu <br>
+Phạm Nguyễn Hà Vy ❤️
+</div>
+
+<script>
+
+let gift = document.getElementById("gift")
+let message = document.getElementById("message")
+
+gift.onclick = function(){
+gift.style.display="none"
+message.style.display="block"
+createHearts()
+}
+
+function createHearts(){
+
+setInterval(()=>{
+
+let heart = document.createElement("div")
+heart.className="heart"
+heart.innerHTML="❤️"
+
+heart.style.left=Math.random()*100+"vw"
+heart.style.fontSize=(20+Math.random()*30)+"px"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{
+heart.remove()
+},5000)
+
+},200)
+
+}
+
+</script>
+
+</body>
+</html>
